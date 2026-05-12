@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome to Khansa's World!!!</title>
+
+<style>
+    body {
+        background-color: #dcd6d6;
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    header {
+        background-color: #8fd18f;
+        text-align: center;
+        padding: 15px;
+    }
+
+    nav a {
+        margin: 10px;
+        color: blue;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    section {
+        background-color: #c8f2c8;
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    h2 {
+        color: blue;
+    }
+
+    .pics-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .thumbnails img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        display: block;
+        margin-bottom: 10px;
+        cursor: pointer;
+        border: 2px solid #555;
+    }
+
+    #displayImage {
+        width: 400px;
+        height: 300px;
+        border: 2px solid #555;
+        object-fit: contain;
+        background-color: white;
+    }
+
+    .app {
+        background-color: #cfa9a9;
+        padding: 15px;
+        width: 350px;
+    }
+
+    footer {
+        background-color: #8fd18f;
+        text-align: center;
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 5px 10px;
+    }
+</style>
+
+<script>
+function calculateBill() {
+    let price = parseFloat(document.getElementById("price").value);
+    let tax = parseFloat(document.getElementById("tax").value);
+    let tip = parseFloat(document.getElementById("tip").value);
+
+    let taxAmount = price * (tax / 100);
+    let tipAmount = price * (tip / 100);
+    let total = price + taxAmount + tipAmount;
+
+    document.getElementById("result").innerHTML =
+        "Price: $" + price.toFixed(2) + "<br>" +
+        "Tax: $" + taxAmount.toFixed(2) + "<br>" +
+        "Tip: $" + tipAmount.toFixed(2) + "<br>" +
+        "<strong>Total: $" + total.toFixed(2) + "</strong>";
+}
+
+function showImage(imgSrc) {
+    document.getElementById("displayImage").src = imgSrc;
+}
+</script>
+
+</head>
+
+<body>
+
+<header id="top">
+    <h1>Welcome to Khansa's World!!!</h1>
+    <nav>
+        <a href="#about">About Me</a> |
+        <a href="#hobbies">Hobbies & Interests</a> |
+        <a href="#pics">Favorite Pics</a> |
+        <a href="#video">Favorite Video</a> |
+        <a href="#career">Career Aspirations</a> |
+        <a href="#app">A JavaScript App</a>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+      Hi there! Welcome to my website, this space is all about me and a glimpse into who I am. I am currently a student studying psychology at Framingham State University, where I am developing a deeper understanding of human behavior and mental processes. This website is a reflection of my interests, experiences, and goals as I continue to grow both academically and personally. I’m excited to share a bit about my journey and what inspires me
+    </p>
+</section>
+
+<section id="hobbies">
+    <h2>Hobbies & Interests</h2>
+    <p>
+       Outside of my studies, I enjoy expressing myself creatively through art and painting. I find it relaxing and rewarding to bring ideas to life on paper. I also love spending time outdoors, especially going for walks and enjoying nature. Whether it’s a quiet trail or just fresh air, being outside helps me recharge and find inspiration.
+    </p>
+</section>
+
+<section id="pics">
+    <h2>Favorite Pics</h2>
+    <p>Click a thumbnail to display the image:</p>
+
+    <div class="pics-container">
+        <div class="thumbnails">
+            <img src="painting one.jpg" onclick="showImage('painting one.jpg')">
+            <img src="painting two.jpg" onclick="showImage('painting two.jpg')">
+            <img src="painting three.jpg" onclick="showImage('painting three.jpg')">
+        </div>
+
+        <img id="displayImage">
+    </div>
+</section>
+
+<section id="video">
+    <h2>Favorite Video</h2>
+
+<iframe
+  width="560"
+  height="315"
+  src="https://www.youtube-nocookie.com/embed/HBxn56l9WcU"
+  allowfullscreen>
+</iframe>
+</section>
+
+<section id="career">
+    <h2>Career Aspirations</h2>
+    <p>
+        Looking ahead, I aspire to build a career in the field of psychology. I am deeply interested in understanding why people think, feel, and behave the way they do. My goal is to develop a stronger understanding of human behavior so that I can potentially help others, whether through research, counseling, or another path within psychology. I hope to make a meaningful impact by contributing to a better understanding of the human mind.
+
+    </p>
+</section>
+
+<section id="app">
+    <h2>A JavaScript App</h2>
+
+    <div class="app">
+        <h3>Campus Dunkin Bill Calculator</h3>
+
+        <label>Meal Price:</label><br>
+        <input type="number" id="price"><br><br>
+
+        <label>Tax %:</label><br>
+        <input type="number" id="tax"><br><br>
+
+        <label>Tip %:</label><br>
+        <input type="number" id="tip"><br><br>
+
+        <button onclick="calculateBill()">Calculate</button>
+
+        <p id="result"></p>
+    </div>
+</section>
+
+<footer>
+    <a href="#top">Go back to the top</a>
+</footer>
+
+</body>
+</html>
